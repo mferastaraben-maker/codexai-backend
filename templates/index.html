@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ site_name }} | ادوات ذكية ومجانية</title>
+<meta name="description" content="{{ site_desc }}">
+<meta name="keywords" content="ادوات مجانية, مولد كلمات سر, عداد نصوص, اقتباسات, seo, qr code">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{ SITE_URL }}">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;color:#fff}
+.container{max-width:1200px;margin:0 auto;padding:20px}
+header{text-align:center;padding:40px 0}
+header h1{font-size:2.8em;background:linear-gradient(45deg,#00d2ff,#3a7bd5,#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+header p{color:#aaa;font-size:1.1em;margin-top:10px}
+header .sub{color:#666;font-size:0.9em;margin-top:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:20px 0}
+.card{background:rgba(255,255,255,0.06);border-radius:16px;padding:25px;text-align:center;border:1px solid rgba(255,255,255,0.08);transition:0.3s;cursor:pointer;text-decoration:none;display:block;color:#fff;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.12);box-shadow:0 10px 40px rgba(0,0,0,0.3)}
+.card .icon{font-size:3em;margin-bottom:12px}
+.card h3{font-size:1.15em;margin-bottom:5px}
+.card p{color:#999;font-size:0.85em}
+.card-badge{position:absolute;top:10px;right:10px;background:linear-gradient(45deg,#00d2ff,#3a7bd5);padding:2px 10px;border-radius:10px;font-size:0.7em}
+.featured-section{padding:30px 0}
+.featured-section h2{text-align:center;margin-bottom:20px;color:#00d2ff}
+.stats-bar{display:flex;justify-content:center;gap:40px;padding:30px;background:rgba(255,255,255,0.03);border-radius:16px;margin:20px 0}
+.stat-item{text-align:center}
+.stat-num{font-size:2em;font-weight:bold;background:linear-gradient(45deg,#00d2ff,#3a7bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{color:#888;font-size:0.85em}
+.ad-box{background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:12px;padding:15px;margin:20px 0;text-align:center}
+.ad-box p{color:#ffd700;font-size:0.85em}
+footer{text-align:center;padding:40px;color:#555;font-size:0.85em}
+footer a{color:#00d2ff;text-decoration:none}
+.error-box{background:rgba(255,0,0,0.1);border:1px solid rgba(255,0,0,0.3);border-radius:12px;padding:20px;text-align:center;margin:20px 0;color:#ff6b6b}
+@media(max-width:600px){header h1{font-size:2em}.grid{grid-template-columns:1fr}.stats-bar{flex-wrap:wrap;gap:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>\U0001f680 {{ site_name }}</h1>
+<p>{{ site_desc }}</p>
+<p class="sub">\u2728 جميع الادوات مجانية بالكامل - شاركها مع اصدقائك</p>
+</header>
+
+<div class="stats-bar">
+<div class="stat-item"><div class="stat-num">12</div><div class="stat-label">ادوات متاحة</div></div>
+<div class="stat-item"><div class="stat-num">\u221e</div><div class="stat-label">استخدام مجاني</div></div>
+<div class="stat-item"><div class="stat-num">\u2764\ufe0f</div><div class="stat-label">احترافية عالية</div></div>
+</div>
+
+{% if error %}
+<div class="error-box">{{ error }}</div>
+{% endif %}
+
+<div class="ad-box">
+<p>\U0001f4a1 اعلانك هنا - للتواصل عبر البريد الالكتروني</p>
+</div>
+
+{% if blog_mode == 'article' and article %}
+<div class="featured-section">
+<h2>\U0001f4d6 {{ article.title }}</h2>
+<div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:25px;line-height:1.8">
+{{ article.content }}
+</div>
+</div>
+{% endif %}
+
+<div class="grid">
+{% for tool in tools %}
+<a href="/tool/{{ tool.id }}" class="card">
+<div class="icon">{{ tool.icon }}</div>
+<h3>{{ tool.name }}</h3>
+<p>{{ tool.desc }}</p>
+</a>
+{% endfor %}
+</div>
+
+<div style="text-align:center;padding:20px">
+<p style="color:#666;font-size:0.85em">\U0001f310 هل تبحث عن اداة معينة؟ جرب البحث في القائمة اعلاه</p>
+</div>
+
+<footer>
+<p>\U0000a9 2026 {{ site_name }} - جميع الحقوق محفوظة</p>
+<p>ادوات مجانية للجميع | تصميم وتطوير CodexAI</p>
+</footer>
+</div>
+</body>
+</html>
